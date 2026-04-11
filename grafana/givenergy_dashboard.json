@@ -32,6 +32,7 @@
             "fixedColor": "yellow",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -41,8 +42,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -58,6 +58,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -80,8 +81,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_pv_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Generation",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -99,6 +100,7 @@
             "fixedColor": "green",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -108,8 +110,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -125,6 +126,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -147,8 +149,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_load_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Home Consumption",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -166,6 +168,7 @@
             "fixedColor": "blue",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -175,8 +178,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -192,6 +194,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -214,8 +217,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_charge_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Battery Charge",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -233,6 +236,7 @@
             "fixedColor": "blue",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -242,8 +246,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -259,6 +262,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -281,8 +285,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_discharge_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Battery Discharge",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -300,6 +304,7 @@
             "fixedColor": "red",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -309,8 +314,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -326,6 +330,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -348,8 +353,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_import_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Grid Import",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -367,6 +372,7 @@
             "fixedColor": "red",
             "mode": "fixed"
           },
+          "decimals": 2,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
@@ -376,8 +382,7 @@
               }
             ]
           },
-          "unit": "kwatth",
-          "decimals": 2
+          "unit": "kwatth"
         },
         "overrides": []
       },
@@ -393,6 +398,7 @@
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -415,8 +421,8 @@
           "exemplar": false,
           "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_export_power\"}[$__range]) / 3600000",
           "instant": true,
-          "range": false,
           "legendFormat": "Total Grid Export",
+          "range": false,
           "refId": "A"
         }
       ],
@@ -1320,6 +1326,272 @@
       ],
       "title": "Grid Out",
       "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 12,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "PV Power"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Battery"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Grid"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SoC %"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "blue",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "min",
+                "value": 0
+              },
+              {
+                "id": "max",
+                "value": 100
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SoC %"
+            },
+            "properties": [
+              {
+                "id": "custom.spanNulls",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Load"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 32
+      },
+      "id": 21,
+      "options": {
+        "legend": {
+          "calcs": [
+            "max",
+            "min"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "bey4r2cu3i41sd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "W_value{entity_id=\"givtcp_${inverter_serial}_pv_power\"}",
+          "instant": false,
+          "legendFormat": "PV Power",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "bey4r2cu3i41sd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "W_value{entity_id=\"givtcp_${inverter_serial}_battery_power\"}",
+          "instant": false,
+          "legendFormat": "Battery",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "bey4r2cu3i41sd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "W_value{entity_id=\"givtcp_${inverter_serial}_grid_power\"}",
+          "instant": false,
+          "legendFormat": "Grid",
+          "range": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "bey4r2cu3i41sd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "W_value{entity_id=\"givtcp_${inverter_serial}_load_power\"}",
+          "instant": false,
+          "legendFormat": "Load",
+          "range": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "victoriametrics-metrics-datasource",
+            "uid": "bey4r2cu3i41sd"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "{__name__=\"%_value\",entity_id=\"givtcp_${inverter_serial}_soc\"}",
+          "instant": false,
+          "legendFormat": "SoC %",
+          "range": true,
+          "refId": "D"
+        }
+      ],
+      "title": "Power Graph",
+      "type": "timeseries"
     }
   ],
   "preload": false,
@@ -1328,25 +1600,26 @@
   "templating": {
     "list": [
       {
-        "name": "inverter_serial",
-        "label": "Inverter Serial",
-        "description": "GivTCP inverter serial (lowercase), e.g. sd1234g567",
-        "type": "textbox",
         "current": {
+          "text": "",
           "value": ""
         },
-        "hide": 0,
-        "skipUrlSync": false
+        "description": "GivTCP inverter serial (lowercase), e.g. sd1234g567",
+        "label": "Inverter Serial",
+        "name": "inverter_serial",
+        "options": [],
+        "query": "",
+        "type": "textbox"
       }
     ]
   },
   "time": {
-    "from": "2024-04-10T23:00:00.000Z",
-    "to": "2024-04-11T22:59:59.000Z"
+    "from": "now/d",
+    "to": "now/d"
   },
   "timepicker": {},
-  "timezone": "Europe/London",
+  "timezone": "utc",
   "title": "GivEnergy",
   "uid": "3332a4de-8d28-496e-9f37-ee5d784a7151",
-  "version": 15
+  "version": 28
 }
