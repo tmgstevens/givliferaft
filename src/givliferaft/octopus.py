@@ -64,33 +64,43 @@ class OctopusClient:
     def _fetch_all_rates(
         self, start: date, end: date, agreements: list[_Agreement]
     ) -> list[dict]:
-        """Fetch rates for each Agile tariff agreement that overlaps the date range."""
+        """Fetch rates for each Agile tariff agreement that overlaps the date range.
+
+        Multiple agreements with the same tariff code (e.g. renewed annually) are
+        merged into a single fetch covering the full combined period, to avoid the
+        deduplication bug that truncates coverage to only the first agreement window.
+        """
         range_from = datetime(start.year, start.month, start.day, tzinfo=timezone.utc) - timedelta(hours=1)
         range_to = datetime(end.year, end.month, end.day, tzinfo=timezone.utc) + timedelta(hours=25)
 
-        all_rates: list[dict] = []
-        seen_tariffs: set[str] = set()
-
+        # Merge all agreements per tariff code into a single (earliest_from, latest_to)
+        tariff_ranges: dict[str, tuple[datetime, datetime]] = {}
         for agr in agreements:
             if not _is_agile(agr.tariff_code):
                 continue
             agr_end = agr.valid_to or range_to
-            # Skip if agreement doesn't overlap our range
             if agr.valid_from >= range_to or agr_end <= range_from:
                 continue
-            if agr.tariff_code in seen_tariffs:
-                continue
-            seen_tariffs.add(agr.tariff_code)
+            if agr.tariff_code not in tariff_ranges:
+                tariff_ranges[agr.tariff_code] = (agr.valid_from, agr_end)
+            else:
+                existing_from, existing_to = tariff_ranges[agr.tariff_code]
+                tariff_ranges[agr.tariff_code] = (
+                    min(existing_from, agr.valid_from),
+                    max(existing_to, agr_end),
+                )
 
-            fetch_from = max(range_from, agr.valid_from)
-            fetch_to = min(range_to, agr_end)
+        all_rates: list[dict] = []
+        for tariff_code, (earliest_from, latest_to) in tariff_ranges.items():
+            fetch_from = max(range_from, earliest_from)
+            fetch_to = min(range_to, latest_to)
             log.info(
                 "Fetching %s rates %s → %s",
-                agr.tariff_code,
+                tariff_code,
                 fetch_from.date(),
                 fetch_to.date(),
             )
-            rates = self._fetch_rates_range(agr.tariff_code, fetch_from, fetch_to)
+            rates = self._fetch_rates_range(tariff_code, fetch_from, fetch_to)
             all_rates.extend(rates)
 
         return all_rates
