@@ -1,0 +1,213 @@
+{
+  "datasource": {
+    "type": "victoriametrics-metrics-datasource",
+    "uid": "bey4r2cu3i41sd"
+  },
+  "fieldConfig": {
+    "defaults": {
+      "unit": "kwatth",
+      "decimals": 2
+    },
+    "overrides": [
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Solar"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "yellow",
+              "mode": "fixed"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Grid Import"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "red",
+              "mode": "fixed"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Batt Discharge"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "blue",
+              "mode": "fixed"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Home"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "green",
+              "mode": "fixed"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Grid Export"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "red",
+              "mode": "fixed"
+            }
+          }
+        ]
+      },
+      {
+        "matcher": {
+          "id": "byName",
+          "options": "Batt Charge"
+        },
+        "properties": [
+          {
+            "id": "color",
+            "value": {
+              "fixedColor": "blue",
+              "mode": "fixed"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gridPos": {
+    "h": 14,
+    "w": 24,
+    "x": 0,
+    "y": 0
+  },
+  "id": 20,
+  "options": {
+    "displayMode": "gradient",
+    "nodeWidth": 20,
+    "nodePadding": 10,
+    "separator": ","
+  },
+  "pluginVersion": "12.0.0",
+  "targets": [
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_solar_to_house\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Solar,Home",
+      "refId": "A"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_solar_to_battery\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Solar,Batt Charge",
+      "refId": "B"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_solar_to_grid\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Solar,Grid Export",
+      "refId": "C"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_grid_to_house\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Grid Import,Home",
+      "refId": "D"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_grid_to_battery\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Grid Import,Batt Charge",
+      "refId": "E"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_battery_to_house\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Batt Discharge,Home",
+      "refId": "F"
+    },
+    {
+      "datasource": {
+        "type": "victoriametrics-metrics-datasource",
+        "uid": "bey4r2cu3i41sd"
+      },
+      "editorMode": "code",
+      "exemplar": false,
+      "expr": "integrate(W_value{entity_id=\"givtcp_${inverter_serial}_battery_to_grid\"}[$__range]) / 3600000",
+      "instant": true,
+      "range": false,
+      "legendFormat": "Batt Discharge,Grid Export",
+      "refId": "G"
+    }
+  ],
+  "title": "Energy Flow",
+  "type": "marcusolsson-sankey-panel"
+}

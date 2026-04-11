@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: givliferaft-backfill
+  namespace: victoria
+spec:
+  ttlSecondsAfterFinished: 86400   # clean up after 24 h
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: backfill
+          image: givliferaft:latest
+          imagePullPolicy: Never    # built locally on the Pi5
+          args:
+            - backfill
+            - --start
+            - "2023-01-01"          # adjust to your inverter install date
+            - --end
+            - "2024-12-31"          # adjust to the day before live HA data begins
+          env:
+            - name: GIVENERGY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: givenergy-api-key
+            - name: GIVENERGY_INVERTER_SERIAL
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: givenergy-inverter-serial
+            - name: OCTOPUS_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: octopus-api-key
+            - name: OCTOPUS_IMPORT_MPAN
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: octopus-import-mpan
+            - name: OCTOPUS_EXPORT_MPAN
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: octopus-export-mpan
+            - name: OCTOPUS_METER_SERIAL
+              valueFrom:
+                secretKeyRef:
+                  name: givliferaft-secrets
+                  key: octopus-meter-serial
+            - name: VM_URL
+              value: "http://vms-victoria-metrics-single-server.victoria.svc.cluster.local:8428"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
